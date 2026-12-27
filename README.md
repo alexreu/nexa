@@ -8,7 +8,7 @@ shadcn/ui sur Radix, Motion.
 > portfolio.** Le produit n'existe pas, aucune donnée n'est collectée, aucun
 > paiement n'est possible et les entreprises citées sont inventées.
 
-**Démo en ligne :** _à compléter après déploiement_ ([voir Déploiement](#déploiement))
+**Démo en ligne :** https://nexa-nu-two.vercel.app
 
 ![Hero](docs/screenshots/hero-desktop.png)
 
@@ -250,7 +250,8 @@ Scénarios joués sur desktop (1280) et mobile (375) :
 7. la bascule de thème change de thème et s'en souvient ;
 8. aucun débordement horizontal à 375, 390 et 430 px, ni dans la modale de
    compte de 320 à 430 px, connexion comme inscription ;
-9. la modale de compte défile quand l'écran est trop court pour elle.
+9. la modale de compte défile quand l'écran est trop court pour elle ;
+10. le titre de la démonstration ne passe pas sous la croix de fermeture.
 
 ## Déploiement
 

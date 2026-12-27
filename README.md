@@ -249,7 +249,8 @@ Scénarios joués sur desktop (1280) et mobile (375) :
 6. le contenu reste visible sans JavaScript ;
 7. la bascule de thème change de thème et s'en souvient ;
 8. aucun débordement horizontal à 375, 390 et 430 px, ni dans la modale de
-   compte de 320 à 430 px, connexion comme inscription.
+   compte de 320 à 430 px, connexion comme inscription ;
+9. la modale de compte défile quand l'écran est trop court pour elle.
 
 ## Déploiement
 

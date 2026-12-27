@@ -1,0 +1,13 @@
+# Changelog
+
+Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
+
+## [Unreleased]
+
+### Ajouté
+
+- 2026-12-27 : test Playwright de non-débordement de la modale de compte, de 320 à 430 px, en connexion et en inscription (branche `fix/auth-dialog-mobile-overflow`).
+
+### Corrigé
+
+- 2026-12-27 : la modale de connexion et d'inscription ne déborde plus de 320 à 414 px. La colonne de la modale ne s'élargit plus avec son contenu et le libellé du bouton SSO passe à la ligne (branche `fix/auth-dialog-mobile-overflow`).

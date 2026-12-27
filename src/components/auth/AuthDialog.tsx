@@ -228,7 +228,9 @@ export function AuthDialog({
           <Button
             type="button"
             variant="secondary"
-            className="w-full"
+            // The label is wider than a phone: let it wrap rather than push
+            // the dialog open.
+            className="h-auto min-h-11 w-full py-2 whitespace-normal"
             onClick={() => setStatus("sso")}
           >
             <Building2 aria-hidden="true" />

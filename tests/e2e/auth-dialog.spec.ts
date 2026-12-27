@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+const MOBILE_WIDTHS = [320, 360, 375, 390, 414, 430];
+
 async function openSignIn(
   page: import("@playwright/test").Page,
   isMobile: boolean,
@@ -79,4 +81,41 @@ test("le formulaire de connexion s'ouvre, valide sa saisie et n'envoie rien", as
 
   // The form is a mockup: it must never talk to a server.
   expect(requests).toEqual([]);
+});
+
+test("la modale de compte ne déborde pas sur mobile, dans les deux modes", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "Viewport mobile uniquement");
+
+  await page.goto("/");
+  const dialog = await openSignIn(page, true);
+
+  // The dialog is fixed, so it never widens the document: the overflow has to
+  // be measured on the dialog itself, and on the buttons whose label could
+  // spill out of them.
+  async function expectNoOverflow(mode: string) {
+    for (const width of MOBILE_WIDTHS) {
+      await page.setViewportSize({ width, height: 812 });
+
+      const overflowing = await dialog.evaluate((element) =>
+        [element, ...element.querySelectorAll("button")]
+          .filter((node) => node.scrollWidth > node.clientWidth)
+          .map(
+            (node) =>
+              `${node === element ? "modale" : node.textContent?.trim()} : ${node.scrollWidth} > ${node.clientWidth}`,
+          ),
+      );
+
+      expect
+        .soft(overflowing, `débordement à ${width}px (${mode})`)
+        .toEqual([]);
+    }
+  }
+
+  await expectNoOverflow("connexion");
+
+  await dialog.getByRole("button", { name: "Créer un compte" }).click();
+  await expect(dialog.getByLabel("Nom complet")).toBeVisible();
+  await expectNoOverflow("inscription");
 });
